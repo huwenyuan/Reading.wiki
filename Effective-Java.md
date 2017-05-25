@@ -1,3 +1,14 @@
 ## Chapter 2 - Creating and Destroying Objects
 ### 1. Consider static factory methods instead of constructors
-**Static Factory Method** is not *Factory Method Design Pattern*.
+**Static Factory Method** is not *Factory Method Design Pattern*. Example: `Boolean.valueOf()`. Advantages:
+* **they have names, describe purpose of object**. Example: `BigInteger.probablePrime()` (added since Java 1.4).
+* **they are not required to create a new object each time they’re invoked**. This allows immutable classes to use preconstructed instances, or to cache instances as they’re constructed, and dispense them repeatedly to avoid creating
+unnecessary duplicate objects.
+* **they can return an object of any subtype of their return type**. An API can return objects without making their classes public. Hiding implementation classes in this fashion leads to a very compact API. Example: `Collections.unmodifiableList()`.
+* **they reduce the verbosity of creating parameterized type instances**. 
+
+Disadvantages:
+* **classes without public or protected constructors cannot be subclassed**.
+* **they are not readily distinguishable from other static methods**. Some common names can use: `valueOf`, `of`, `getInstance`, `newInstance`, `getType`, `newType`.
+
+### 2. Consider a builder when faced with many constructor parameters
