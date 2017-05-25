@@ -12,3 +12,5 @@ Disadvantages:
 * **they are not readily distinguishable from other static methods**. Some common names can use: `valueOf`, `of`, `getInstance`, `newInstance`, `getType`, `newType`.
 
 ### 2. Consider a builder when faced with many constructor parameters
+
+### 3. Enforce the singleton property with a private constructor or an enum type
