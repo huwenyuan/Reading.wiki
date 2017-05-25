@@ -14,3 +14,12 @@ Disadvantages:
 ### 2. Consider a builder when faced with many constructor parameters
 
 ### 3. Enforce the singleton property with a private constructor or an enum type
+***Making a class a singleton can make it difficult to test its clients, as it’s impossible to substitute a mock implementation for a singleton unless it implements an interface that serves as its type.***
+
+```Java
+// Enum singleton - the preferred approach
+public enum Elvis {
+    INSTANCE;
+    public void leaveTheBuilding() { ... }
+}
+```
