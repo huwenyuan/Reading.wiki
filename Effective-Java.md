@@ -23,3 +23,16 @@ public enum Elvis {
     public void leaveTheBuilding() { ... }
 }
 ```
+
+### 4. Enforce non-instantiability with a private constructor
+a class can be made noninstantiable by including a private constructor (e.g. utility class):
+```Java
+// Noninstantiable utility class
+public class UtilityClass {
+    // Suppress default constructor for noninstantiability
+    private UtilityClass() {
+        throw new AssertionError();
+    }
+    ... // Remainder omitted
+}
+```
